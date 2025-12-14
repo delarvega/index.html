@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Equipamentos</title>
+    <style>
+        :root {
+            /* Paleta baseada na imagem "Create Account" */
+            /* Gradiente Azul Petróleo Profundo */
+            --bg-gradient: linear-gradient(135deg, #177E89 0%, #084C61 100%); 
+            
+            --card-bg: #ffffff;
+            --input-bg: #F4F6F8;
+            --text-dark: #2C3E50;
+            
+            /* Azul Sólido para textos e bordas (baseado na imagem) */
+            --primary-blue: #0E6BA8; 
+            
+            /* Amarelo/Laranja para destaque (botão da imagem) */
+            --accent-yellow: #FFB300; 
+            --accent-yellow-hover: #FFA000;
+            
+            --border-radius: 25px;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg-gradient);
+            color: var(--text-dark);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 550px;
+            background: var(--card-bg);
+            padding: 40px 30px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- TÍTULOS --- */
+        h1 {
+            text-align: center;
+            color: var(--primary-blue);
+            font-weight: 800;
+            margin: 0 0 5px 0;
+            font-size: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #90A4AE;
+            font-size: 0.8rem;
+            margin-bottom: 25px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        /* --- CABEÇALHO (EMPRESA/FUNC) --- */
+        .header-box {
+            background-color: #E1F5FE; /* Azul gelo bem clarinho */
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid #B3E5FC;
+            margin-bottom: 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .header-row label {
+            font-size: 0.7rem;
+            color: var(--primary-blue);
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+            display: block;
+            margin-left: 5px;
+        }
+
+        .header-row input {
+            width: 100%;
+            padding: 10px 15px;
+            border: none;
+            background: #fff;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            font-weight: 700;
+            box-sizing: border-box;
+            outline: none;
+            text-transform: uppercase;
+            border-bottom: 3px solid transparent;
+            transition: 0.3s;
+        }
+
+        .header-row input:focus {
+            border-bottom: 3px solid var(--accent-yellow);
+        }
+
+        /* --- PAINEL DE CONTROLE --- */
+        .control-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .input-label {
+            font-size: 0.75rem;
+            font-weight: 800;
+            color: #546E7A;
+            margin-left: 15px;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .pill-input {
+            width: 100%;
+            padding: 16px 25px;
+            border: none;
+            background-color: var(--input-bg);
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            box-sizing: border-box;
+            outline: none;
+            transition: all 0.3s;
+            text-transform: uppercase;
+        }
+
+        .pill-input:focus {
+            background-color: #fff;
+            box-shadow: 0 4px 15px rgba(14, 107, 168, 0.15);
+            border: 1px solid var(--primary-blue);
+        }
+
+        #espelho-options {
+            display: none;
+            background-color: #FFFDE7;
+            color: #F57F17;
+        }
+
+        /* Contador */
+        .counter-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--input-bg);
+            padding: 6px;
+            border-radius: 50px;
+        }
+
+        .counter-btn {
+            background: var(--primary-blue);
+            color: white;
+            border: none;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
+        
+        .counter-btn:active { background: #01579B; }
+
+        #qtd-display {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--primary-blue);
+        }
+
+        /* Botão Adicionar (AMARELO DA IMAGEM) */
+        .btn-add {
+            width: 100%;
+            padding: 18px;
+            background-color: var(--accent-yellow);
+            color: white; /* Texto branco fica melhor nesse tom */
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 900;
+            cursor: pointer;
+            margin-top: 10px;
+            text-transform: uppercase;
+            box-shadow: 0 8px 15px rgba(255, 179, 0, 0.3);
+            transition: transform 0.2s, background 0.2s;
+        }
+        
+        .btn-add:hover { 
+            background-color: var(--accent-yellow-hover);
+            transform: translateY(-2px); 
+        }
+
+        /* --- LISTA --- */
+        .list-header {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 20px;
+            border-bottom: 2px solid #ECEFF1;
+            color: #90A4AE;
+            font-weight: 800;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            margin-top: 10px;
+        }
+        
+        .list-header span:last-child { margin-right: 55px; }
+
+        .item-list { padding-top: 10px; }
+
+        .item-card {
+            background: #fff;
+            border-bottom: 1px solid #ECEFF1;
+            padding: 15px 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .item-info { display: flex; flex-direction: column; }
+
+        .item-name {
+            font-weight: 800;
+            color: var(--text-dark);
+            font-size: 0.95rem;
+            text-transform: uppercase;
+        }
+
+        .item-detail {
+            font-size: 0.75rem;
+            color: var(--primary-blue);
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-top: 3px;
+        }
+
+        /* Controles na Lista */
+        .list-qty-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #E1F5FE;
+            padding: 5px 10px;
+            border-radius: 20px;
+        }
+
+        .mini-btn {
+            background: white;
+            color: var(--primary-blue);
+            border: 1px solid #B3E5FC;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .item-qty-val {
+            font-weight: 800;
+            color: var(--primary-blue);
+            min-width: 25px;
+            text-align: center;
+        }
+
+        .btn-delete {
+            background: #FFEBEE;
+            color: #D32F2F;
+            border: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-weight: bold;
+            margin-left: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Botões de Ação Final */
+        .actions {
+            margin-top: 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .row-buttons { display: flex; gap: 15px; }
+
+        .btn-action {
+            flex: 1;
+            padding: 15px;
+            background-color: white;
+            color: var(--primary-blue);
+            border: 2px solid var(--primary-blue);
+            border-radius: 50px;
+            font-weight: 800;
+            cursor: pointer;
+            text-align: center;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            transition: 0.3s;
+        }
+        
+        .btn-action:hover { background: #E1F5FE; }
+        
+        .btn-clear {
+            background: transparent;
+            color: #B0BEC5;
+            border: none;
+            font-size: 0.8rem;
+        }
+        .btn-clear:hover { color: #D32F2F; }
+
+        /* --- IMPRESSÃO PERFEITA (1 PÁGINA) --- */
+        @media print {
+            @page {
+                margin: 1cm; /* Margem pequena para caber mais */
+                size: auto;
+            }
+
+            body { 
+                background: white; 
+                margin: 0; 
+                padding: 0;
+            }
+            
+            .container { 
+                box-shadow: none; 
+                max-width: 100%; 
+                width: 100%;
+                border: none; 
+                padding: 0; 
+            }
+            
+            /* Remove tudo que não é lista */
+            .control-panel, .actions, .subtitle, .btn-delete, .mini-btn {
+                display: none !important;
+            }
+
+            /* Estiliza Cabeçalho */
+            .header-box {
+                background: none !important;
+                border: none !important;
+                border-bottom: 2px solid #000 !important;
+                padding: 0 0 10px 0 !important;
+                margin-bottom: 20px !important;
+                border-radius: 0 !important;
+                display: block !important;
+            }
+
+            .header-row { margin-bottom: 5px; }
+
+            .header-row input {
+                border: none !important;
+                background: none !important;
+                padding: 0 !important;
+                font-size: 1.1rem !important;
+                color: black !important;
+                font-weight: bold !important;
+            }
+            
+            .header-row label {
+                color: #555 !important;
+                font-size: 0.7rem !important;
+                margin: 0 !important;
+            }
+
+            /* Estiliza Tabela */
+            .list-header { border-bottom: 2px solid #000; color: #000; }
+            .list-header span:last-child { margin-right: 0; text-align: right; }
+            
+            .list-qty-controls { background: none; border: none; padding: 0; }
+            .item-card { border-bottom: 1px solid #ccc; page-break-inside: avoid; }
+            
+            .item-name { color: black; }
+            .item-detail { color: #333; font-style: italic; }
+            .item-qty-val { color: black; }
+
+            h1 { color: black; margin-bottom: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Lista de Equipamentos</h1>
+    <div class="subtitle">Gerenciamento Técnico</div>
+
+    <!-- CABEÇALHO -->
+    <div class="header-box">
+        <div class="header-row">
+            <label>Nome da Empresa</label>
+            <input type="text" id="empresa" placeholder="DIGITE A EMPRESA...">
+        </div>
+        <div class="header-row">
+            <label>Funcionário Responsável</label>
+            <input type="text" id="funcionario" placeholder="SEU NOME...">
+        </div>
+    </div>
+
+    <!-- PAINEL DE CONTROLE -->
+    <div class="control-panel">
+        <div>
+            <div class="input-label">Item / Produto</div>
+            <input type="text" id="item-name" class="pill-input" list="sugestoes-eletrica" placeholder="DIGITE 3 LETRAS (EX: TOM, CAB...)" autocomplete="off">
+            
+            <datalist id="sugestoes-eletrica">
+                <option value="TOMADA"></option>
+                <option value="INTERRUPTOR"></option>
+                <option value="DISJUNTOR"></option>
+                <option value="ESPELHO"></option>
+                <option value="CABO FLEXÍVEL 1.5MM"></option>
+                <option value="CABO FLEXÍVEL 2.5MM"></option>
+                <option value="CABO FLEXÍVEL 4.0MM"></option>
+                <option value="CABO FLEXÍVEL 6.0MM"></option>
+                <option value="CAIXA DE PASSAGEM"></option>
+                <option value="LÂMPADA LED"></option>
+                <option value="BOCAL / RECEPTÁCULO"></option>
+                <option value="QUADRO DE DISTRIBUIÇÃO"></option>
+            </datalist>
+        </div>
+
+        <select id="espelho-options" class="pill-input">
+            <option value="">Selecione o Tipo</option>
+            <option value="SIMPLES">SIMPLES</option>
+            <option value="DUPLO">DUPLO</option>
+            <option value="TRIPLO">TRIPLO</option>
+            <option value="QUÁDRUPLO">QUÁDRUPLO</option>
+            <option value="CEGO">CEGO</option>
+            <option value="4X4">4X4</option>
+        </select>
+
+        <div>
+            <div class="input-label">Quantidade</div>
+            <div class="counter-wrapper">
+                <button class="counter-btn" onclick="updateMainCounter(-1)">-</button>
+                <span id="qtd-display">1</span>
+                <button class="counter-btn" onclick="updateMainCounter(1)">+</button>
+            </div>
+        </div>
+
+        <button class="btn-add" onclick="addItem()">Adicionar à Lista</button>
+    </div>
+
+    <!-- LISTA FINAL -->
+    <div class="list-header">
+        <span>Itens</span>
+        <span>Qtd</span>
+    </div>
+
+    <div class="item-list" id="lista-final">
+        <!-- Itens aparecerão aqui -->
+    </div>
+
+    <!-- BOTÕES -->
+    <div class="actions">
+        <div class="row-buttons">
+            <button class="btn-action" onclick="downloadTxt()">Baixar TXT</button>
+            <button class="btn-action" style="background-color: var(--primary-blue); color: white;" onclick="window.print()">Imprimir PDF</button>
+        </div>
+        <button class="btn-action btn-clear" onclick="clearList()">Limpar Tudo</button>
+    </div>
+</div>
+
+<script>
+    let mainCount = 1;
+    let itemsData = []; 
+
+    const inputName = document.getElementById('item-name');
+    const selectEspelho = document.getElementById('espelho-options');
+    const qtdDisplay = document.getElementById('qtd-display');
+    const listaFinal = document.getElementById('lista-final');
+
+    inputName.addEventListener('input', function() {
+        this.value = this.value.toUpperCase(); 
+        if (this.value.includes('ESPELHO')) {
+            selectEspelho.style.display = 'block';
+        } else {
+            selectEspelho.style.display = 'none';
+        }
+    });
+
+    document.getElementById('empresa').addEventListener('keyup', function(){ this.value = this.value.toUpperCase(); });
+    document.getElementById('funcionario').addEventListener('keyup', function(){ this.value = this.value.toUpperCase(); });
+
+    function updateMainCounter(change) {
+        mainCount += change;
+        if (mainCount < 1) mainCount = 1;
+        qtdDisplay.innerText = mainCount;
+    }
+
+    function addItem() {
+        const name = inputName.value.trim();
+        if (!name) return alert("DIGITE O NOME DO ITEM.");
+
+        let detailText = "";
+        if (selectEspelho.style.display === 'block' && selectEspelho.value !== "") {
+            detailText = selectEspelho.value;
+        }
+
+        const itemObj = {
+            id: Date.now(),
+            name: name,
+            detail: detailText,
+            qtd: mainCount
+        };
+        itemsData.push(itemObj);
+
+        renderList();
+        
+        inputName.value = '';
+        selectEspelho.style.display = 'none';
+        selectEspelho.selectedIndex = 0;
+        mainCount = 1;
+        qtdDisplay.innerText = 1;
+        inputName.focus();
+    }
+
+    function changeListQty(index, change) {
+        itemsData[index].qtd += change;
+        if (itemsData[index].qtd < 1) itemsData[index].qtd = 1; 
+        renderList();
+    }
+
+    function renderList() {
+        listaFinal.innerHTML = '';
+        itemsData.forEach((item, index) => {
+            const itemDiv = document.createElement('div');
+            itemDiv.className = 'item-card';
+            
+            itemDiv.innerHTML = `
+                <div class="item-info">
+                    <span class="item-name">${item.name}</span>
+                    ${item.detail ? `<span class="item-detail">${item.detail}</span>` : ''}
+                </div>
+                
+                <div style="display:flex; align-items:center;">
+                    <div class="list-qty-controls">
+                        <button class="mini-btn" onclick="changeListQty(${index}, -1)">-</button>
+                        <span class="item-qty-val">${item.qtd}</span>
+                        <button class="mini-btn" onclick="changeListQty(${index}, 1)">+</button>
+                    </div>
+                    <button class="btn-delete" onclick="deleteItem(${index})">✕</button>
+                </div>
+            `;
+            listaFinal.appendChild(itemDiv);
+        });
+    }
+
+    function deleteItem(index) {
+        itemsData.splice(index, 1);
+        renderList();
+    }
+
+    function clearList() {
+        if(confirm('Tem certeza que deseja apagar toda a lista?')) {
+            itemsData = [];
+            document.getElementById('empresa').value = '';
+            document.getElementById('funcionario').value = '';
+            renderList();
+        }
+    }
+
+    function downloadTxt() {
+        const empresa = document.getElementById('empresa').value || "NÃO INFORMADA";
+        const funcionario = document.getElementById('funcionario').value || "NÃO INFORMADO";
+        const dataHoje = new Date().toLocaleDateString('pt-BR');
+
+        let conteudo = "========================================\r\n";
+        conteudo += "         LISTA DE EQUIPAMENTOS          \r\n";
+        conteudo += "========================================\r\n";
+        conteudo += `EMPRESA: ${empresa}\r\n`;
+        conteudo += `FUNCIONARIO: ${funcionario}\r\n`;
+        conteudo += `DATA: ${dataHoje}\r\n`;
+        conteudo += "========================================\r\n\r\n";
+        conteudo += "QTD        | ITEM\r\n";
+        conteudo += "----------------------------------------\r\n";
+        
+        if(itemsData.length === 0) {
+            alert("A lista está vazia!");
+            return;
+        }
+
+        itemsData.forEach(item => {
+            let linha = `[ ${item.qtd} UN ]   ${item.name}`;
+            if(item.detail) linha += ` (${item.detail})`;
+            conteudo += linha + "\r\n";
+        });
+        
+        conteudo += "\r\n========================================";
+
+        const blob = new window.Blob([conteudo], { type: 'text/plain' });
+        const link = document.createElement('a');
+        link.href = window.URL.createObjectURL(blob);
+        link.download = `LISTA_${dataHoje.replace(/\//g,'-')}.txt`;
+        link.click();
+    }
+</script>
+
+</body>
+</html>
